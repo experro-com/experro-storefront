@@ -85,6 +85,7 @@ export interface search {
     body?: searchBody;
     signal?: any;
     include_fields_meta?: boolean;
+    method?: 'GET' | 'POST';
 }
 export interface widgetSearchBody {
     context_type: string;
