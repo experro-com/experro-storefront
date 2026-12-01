@@ -4,6 +4,12 @@ export declare class AnalyticsService {
     static themeCurrency(): string;
     static gTagCurrency(): any;
     static getDeviceId(): any;
+    static readStoredExperiments(deviceId: string): any;
+    static storeExperiments(experiments: any, source: string, url?: any, componentId?: string): void;
+    static removeEndedComponentExperiments(componentId: string, experiments?: any): void;
+    static writeStoredExperiments(deviceId: string, experiments: any[]): void;
+    static mergeStoredExperiments(experiments?: any): any[];
+    static withStoredExperiments(eventData?: any): any;
     static login(email: any, sourceType?: string, loginMethod?: string, custom_ga4_data?: any): Promise<void>;
     static logout(): Promise<void>;
     static initUserDetails(): void;
