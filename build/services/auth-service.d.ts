@@ -14,7 +14,6 @@ export declare class AuthService {
     static setUserDetails(userDetails: any, isRefresh?: any): void;
     static getCustomerDetails(): Promise<any>;
     static getCustomerOrders(queryParameters?: string): Promise<any>;
-    static getCustomerOrdersTrack(orderId: string, queryParameters?: string): Promise<any>;
     static updateCustomerDetails(commonDetails: any, dynamicDetails?: string): Promise<any>;
     static getCustomerAddresses(): Promise<any>;
     static getCountries(): Promise<any>;
@@ -26,18 +25,13 @@ export declare class AuthService {
     static login({ username, password }: LoginRequest): Promise<any>;
     static forceLogout(): Promise<any>;
     static logout(): Promise<any>;
-    static signup({ firstName, lastName, middleName, email, password, phone, company, customFields, gctoken, formFields, channelIds, returnData, }: SignupInterface & {
-        returnData?: boolean;
-    }): Promise<any>;
+    static signup({ firstName, lastName, middleName, email, password, phone, company, customFields, gctoken, formFields }: SignupInterface): Promise<any>;
     static forgotPassword({ email }: ForgotPassword): Promise<any>;
-    static setNewPassword({ emailToken, password }: SetNewPassword): Promise<any>;
+    static setNewPassword({ emailToken, password, rpToken, customerId, email }: SetNewPassword): Promise<any>;
     static activateCustomerAccount({ emailToken, password, }: SetNewPassword): Promise<any>;
     static getCustomerAttributes(): Promise<any>;
     static updateCustomerAttributes(bodyData: any): Promise<any>;
     static getDefaultCustomerGroup(): Promise<any>;
     static getSignUpFormFields(): Promise<any>;
-    static authFromGoogleAuth({ token }: {
-        token: string;
-    }): Promise<any>;
 }
 export {};
